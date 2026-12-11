@@ -1,0 +1,85 @@
+@{
+    var homeModel = Model as ElaionEngineering.Web.ViewModels.HomePageViewModel;
+    var phone = homeModel?.Company?.Phone ?? "+91 98765 43210";
+    var email = homeModel?.Company?.Email ?? "info@elaionengineering.com";
+    var address = homeModel?.Company?.Address ?? "Engineering Complex, Industrial Area, Sector 5, Chennai, Tamil Nadu 600001, India";
+    var hours = homeModel?.Company?.WorkingHours ?? "Mon - Fri: 8:30 AM - 5:30 PM";
+}
+
+<footer class="site-footer" id="footer">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Company Overview Column -->
+            <div class="col-lg-4 col-md-6">
+                <div class="mb-3">
+                    <partial name="_Logo" model='"white"' />
+                </div>
+                <p class="text-secondary small mb-3">
+                    Turnkey process plants and engineering consultancy specializing in used lube oil re-refining (WFE), automated blending plants (LOBP), transformer oil regeneration, and ASME skid fabrication.
+                </p>
+                <div class="text-secondary small">
+                    <p class="mb-1"><strong>Working Hours:</strong> @hours</p>
+                    <p class="mb-0"><strong>Location:</strong> @address</p>
+                </div>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="footer-heading">Navigation</h6>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#plants">Plant Solutions</a></li>
+                    <li><a href="#process">Process Flow</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#industries">Industries</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Plant Solutions (Erdol Rahmen Focus) -->
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6 class="footer-heading">Plant Technologies</h6>
+                <ul class="footer-links">
+                    <li><a href="#plants">Used Lube Oil Re-Refining</a></li>
+                    <li><a href="#plants">Automated LOBP Blending</a></li>
+                    <li><a href="#plants">Transformer Oil Regeneration</a></li>
+                    <li><a href="#plants">Solvent Extraction Units</a></li>
+                    <li><a href="#plants">Wiped Film Evaporators (WFE)</a></li>
+                    <li><a href="#plants">Turnkey EPC Execution</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact & Inquiries -->
+            <div class="col-lg-3 col-md-6">
+                <h6 class="footer-heading">Technical RFQ</h6>
+                <p class="text-secondary small mb-3">
+                    Planning a process plant setup or equipment expansion? Connect with our engineering team for technical proposal and sizing.
+                </p>
+                <ul class="footer-links mb-3">
+                    <li>
+                        <a href="mailto:@email" class="d-inline-flex align-items-center gap-2">
+                            <span>@email</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:@phone" class="d-inline-flex align-items-center gap-2">
+                            <span>@phone</span>
+                        </a>
+                    </li>
+                </ul>
+                <a href="#contact" class="btn btn-sm btn-outline-light">Request Proposal &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="text-secondary small">
+                &copy; @DateTime.UtcNow.Year Elaion Engineering. All rights reserved. &bull; ASME, API, ASTM, ISO Standards Compliant.
+            </div>
+            <div class="text-secondary small text-lg-end">
+                Provisional corporate information for consultation and development purposes.
+            </div>
+        </div>
+    </div>
+</footer>

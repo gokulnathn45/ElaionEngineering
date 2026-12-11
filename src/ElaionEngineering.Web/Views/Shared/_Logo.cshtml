@@ -1,0 +1,13 @@
+@* 
+    Elaion Engineering - Official Brand Logo Component
+    Renders the official brand identity with transparent backdrop.
+*@
+@model string
+@{
+    var variant = !string.IsNullOrEmpty(Model) ? Model : (ViewData["LogoVariant"] as string ?? "white");
+    var logoFile = variant == "dark" ? "elaion-logo-dark.png" : "elaion-logo-white.png";
+}
+
+<a href="#home" class="brand-logo" title="Elaion Engineering - Turnkey Process Engineering & Industrial Plant Solutions">
+    <img src="~/images/@logoFile" alt="Elaion Engineering" class="brand-logo-img" height="46" asp-append-version="true" />
+</a>

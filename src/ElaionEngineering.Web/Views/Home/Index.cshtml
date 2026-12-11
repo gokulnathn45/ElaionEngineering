@@ -1,0 +1,32 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+@{
+    ViewData["Title"] = $"{Model.Company.Name} | {Model.Company.Tagline}";
+    ViewData["MetaDescription"] = Model.Company.Subtitle;
+}
+
+<!-- 1. Hero Section (Petrofossil dark midnight aesthetic with KPI counters) -->
+<partial name="_HeroSection" model="Model" />
+
+<!-- 2. Turnkey Plant Solutions (Erdol Rahmen reference: re-refining, LOBP, WFE, transformer oil) -->
+<partial name="_PlantSolutionsSection" model="Model" />
+
+<!-- 3. Turnkey Process Execution Flow (Petrofossil visual flowchart) -->
+<partial name="_ProcessFlowSection" model="Model" />
+
+<!-- 4. Engineering Consultancy Services -->
+<partial name="_ServicesSection" model="Model" />
+
+<!-- 5. Industries We Serve -->
+<partial name="_IndustriesSection" model="Model" />
+
+<!-- 6. About Us & Core Values -->
+<partial name="_AboutSection" model="Model" />
+
+<!-- 7. Projects & Skid Capabilities -->
+<partial name="_CapabilitiesSection" model="Model" />
+
+<!-- 8. Why Choose Elaion Engineering -->
+<partial name="_WhyChooseUsSection" model="Model" />
+
+<!-- 9. Request Technical Proposal (RFQ) -->
+<partial name="_ContactSection" model="Model" />

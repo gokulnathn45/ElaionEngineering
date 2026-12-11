@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ElaionEngineering.Api/ElaionEngineering.Api.csproj" />
+    <Project Path="src/ElaionEngineering.Application/ElaionEngineering.Application.csproj" />
+    <Project Path="src/ElaionEngineering.Domain/ElaionEngineering.Domain.csproj" />
+    <Project Path="src/ElaionEngineering.Infrastructure/ElaionEngineering.Infrastructure.csproj" />
+    <Project Path="src/ElaionEngineering.Web/ElaionEngineering.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ElaionEngineering.IntegrationTests/ElaionEngineering.IntegrationTests.csproj" />
+    <Project Path="tests/ElaionEngineering.UnitTests/ElaionEngineering.UnitTests.csproj" />
+  </Folder>
+</Solution>

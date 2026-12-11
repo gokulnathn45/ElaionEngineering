@@ -1,0 +1,69 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+
+<section id="capabilities" class="section-padding bg-subtle-section">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5 reveal-up">
+            <span class="section-tag">Sample Categories</span>
+            <h2 class="section-title">Representative Capabilities</h2>
+            <p class="section-lead">
+                Illustrative scope categories representing the engineering and facility development capabilities we support.
+            </p>
+        </div>
+
+        <!-- Capability Cards Grid: Image First, Specifications Later (Petrofossil Architecture) -->
+        <div class="row g-4">
+            @for (int i = 0; i < Model.Capabilities.Count; i++)
+            {
+                var capability = Model.Capabilities[i];
+                var delayClass = $"reveal-delay-{(i % 3) + 1}";
+                var capImg = (i % 3) switch
+                {
+                    0 => "plant-asme-skid.jpg",
+                    1 => "service-process-feed.jpg",
+                    2 => "plant-turnkey-epc.jpg",
+                    _ => "plant-asme-skid.jpg"
+                };
+
+                <div class="col-lg-4 col-md-6 reveal-up @delayClass">
+                    <div class="capability-card h-100 d-flex flex-column">
+                        <!-- Image First -->
+                        <div class="card-img-header position-relative">
+                            <img src="~/images/@capImg" alt="@capability.Title" loading="lazy" asp-append-version="true" />
+                            <div class="card-img-gradient-overlay" aria-hidden="true"></div>
+                            
+                            <div class="card-img-overlay-badges">
+                                <span class="badge-brand-red">@capability.Category</span>
+                                <span class="badge badge-standard text-white bg-dark bg-opacity-75">Capability</span>
+                            </div>
+                        </div>
+
+                        <!-- Text Later -->
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <h3 class="capability-title h6 fw-bold mb-2">@capability.Title</h3>
+                            <p class="capability-desc small text-muted mb-3">@capability.Description</p>
+                            
+                            <ul class="capability-areas mt-auto pt-2 border-top border-light small mb-0">
+                                @foreach (var area in capability.RepresentativeAreas)
+                                {
+                                    <li>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red me-2 flex-shrink-0">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                        <span>@area</span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4 reveal-up">
+            <p class="text-muted small mb-0">
+                <em>Representative capabilities illustrating prospective project and engineering categories.</em>
+            </p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,72 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+
+<section id="process" class="section-padding bg-petroleum-dark text-white position-relative overflow-hidden">
+    <!-- Animated background radial glow -->
+    <div class="process-bg-glow" aria-hidden="true"></div>
+
+    <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="text-center mb-5 reveal-up">
+            <span class="section-tag-light">Execution Methodology &bull; Lifecycle</span>
+            <h2 class="section-title text-white">Turnkey Process Plant Lifecycle</h2>
+            <p class="section-lead text-light text-opacity-75">
+                From initial feedstock distillation curves to guaranteed plant handover, our structured 5-stage engineering pipeline ensures timeline predictability, environmental compliance, and maximum base oil yields.
+            </p>
+        </div>
+
+        <!-- 5-Stage Process Flowchart with Animated Pipeline -->
+        <div class="process-flow-container position-relative">
+            <!-- Animated fluid pipeline connector (Petrofossil visual referral) -->
+            <div class="process-flow-pipeline d-none d-xl-block" aria-hidden="true">
+                <div class="pipeline-line"></div>
+                <div class="pipeline-pulse"></div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                @for (int i = 0; i < Model.ProcessSteps.Count; i++)
+                {
+                    var step = Model.ProcessSteps[i];
+                    var delayClass = $"reveal-delay-{i + 1}";
+
+                    <div class="col-xl col-lg-4 col-md-6 col-sm-12 process-flow-col reveal-up @delayClass">
+                        <div class="process-flow-card h-100 d-flex flex-column">
+                            <!-- Phase Badge & Step Number -->
+                            <div class="process-flow-header">
+                                <span class="process-phase-badge">@step.StageName</span>
+                                <div class="process-step-num">0@(step.StepNumber)</div>
+                            </div>
+
+                            <!-- Title & Description -->
+                            <h3 class="process-step-title h6">@step.Title</h3>
+                            <p class="process-step-desc small flex-grow-1">@step.Description</p>
+
+                            <!-- Key Deliverable & Gate Review -->
+                            <div class="process-step-deliverables mt-auto pt-3 border-top border-secondary border-opacity-25">
+                                <div class="deliverable-item mb-2">
+                                    <span class="deliverable-label">Input / Output:</span>
+                                    <span class="deliverable-text">@step.InputOutput</span>
+                                </div>
+                                <div class="gate-item">
+                                    <span class="gate-label">Technology Standard:</span>
+                                    <span class="gate-text">@step.KeyTech</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Engineering Standards Banner -->
+        <div class="mt-5 pt-4 text-center border-top border-secondary border-opacity-25 reveal-up">
+            <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-3 text-light text-opacity-75 small">
+                <span class="fw-bold text-white uppercase-tag">Engineered to Standards:</span>
+                <span class="badge badge-standard">ASME Sec. VIII Div 1 &amp; 2</span>
+                <span class="badge badge-standard">API 1509 / API 650</span>
+                <span class="badge badge-standard">ASTM D6823 / ASTM D3487</span>
+                <span class="badge badge-standard">ISO 9001 / ISO 14001 / ISO 45001</span>
+                <span class="badge badge-standard">IEC 60296</span>
+            </div>
+        </div>
+    </div>
+</section>

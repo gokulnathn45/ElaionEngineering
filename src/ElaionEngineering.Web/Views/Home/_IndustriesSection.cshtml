@@ -1,0 +1,61 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+
+<section id="industries" class="section-padding bg-subtle-section">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5 reveal-up">
+            <span class="section-tag">Target Sectors</span>
+            <h2 class="section-title">Industries We Serve</h2>
+            <p class="section-lead">
+                Engineering coordination and advisory support across key manufacturing and process industries.
+            </p>
+        </div>
+
+        <!-- Industries Grid: Image First, Technical Sector Content Later (Petrofossil Architecture) -->
+        <div class="row g-4">
+            @for (int i = 0; i < Model.Industries.Count; i++)
+            {
+                var industry = Model.Industries[i];
+                var delayClass = $"reveal-delay-{(i % 3) + 1}";
+                var indImg = industry.Id switch
+                {
+                    1 => "industry-refining.jpg",
+                    2 => "plant-solvent-extraction.jpg",
+                    3 => "plant-transformer-oil.jpg",
+                    4 => "plant-asme-skid.jpg",
+                    5 => "industry-recycling.jpg",
+                    6 => "plant-turnkey-epc.jpg",
+                    _ => "industry-refining.jpg"
+                };
+
+                <div class="col-lg-4 col-md-6 reveal-up @delayClass">
+                    <div class="industry-card h-100 d-flex flex-column">
+                        <!-- Image First -->
+                        <div class="card-img-header position-relative">
+                            <img src="~/images/@indImg" alt="@industry.Name" loading="lazy" asp-append-version="true" />
+                            <div class="card-img-gradient-overlay" aria-hidden="true"></div>
+                            
+                            <div class="card-img-overlay-badges">
+                                <span class="badge-brand-red">Sector 0@(industry.Id)</span>
+                                <span class="badge badge-standard text-white bg-dark bg-opacity-75">Global Operations</span>
+                            </div>
+                        </div>
+
+                        <!-- Text Later -->
+                        <div class="industry-card-body flex-grow-1 p-4 d-flex flex-column">
+                            <h3 class="industry-title h6 fw-bold mb-2">@industry.Name</h3>
+                            <p class="industry-desc small text-muted mb-3">@industry.Description</p>
+                            
+                            <div class="industry-badge-list mt-auto pt-2 border-top border-light">
+                                @foreach (var area in industry.KeyAreas)
+                                {
+                                    <span class="industry-pill">@area</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

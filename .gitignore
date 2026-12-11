@@ -1,0 +1,35 @@
+## .NET Core
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Test Results
+TestResults/
+[Tt]est[Rr]esult*/
+
+## User Secrets & Local AppSettings
+appsettings.*.local.json

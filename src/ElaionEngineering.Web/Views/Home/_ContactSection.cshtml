@@ -1,0 +1,237 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+
+<section id="contact" class="section-padding bg-subtle-section position-relative">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5 reveal-up">
+            <span class="section-tag">Proposal &bull; Technical Sizing</span>
+            <h2 class="section-title">Request Technical Proposal (RFQ)</h2>
+            <p class="section-lead">
+                Connect directly with our process engineering specialists to discuss plant sizing, technology selection, equipment fabrication, or turnkey EPC execution.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- Left Column: Company Contact Details & Capabilities -->
+            <div class="col-lg-5 reveal-left">
+                <div class="contact-info-panel h-100 d-flex flex-column">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="plant-badge">Engineering HQ &bull; EPC</span>
+                        </div>
+                        <h3 class="h4 text-white mb-2">Elaion Engineering</h3>
+                        <p class="text-light text-opacity-75 small mb-4">
+                            Global process plant engineering, ASME skid packaging, and industrial project execution.
+                        </p>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Direct Technical Enquiries</div>
+                            <div class="contact-info-value">
+                                <a href="mailto:@Model.Company.Email" class="text-white text-decoration-none">
+                                    @Model.Company.Email
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Phone &amp; WhatsApp Direct</div>
+                            <div class="contact-info-value">
+                                <a href="tel:@Model.Company.Phone" class="text-white text-decoration-none">
+                                    @Model.Company.Phone
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Engineering Center &amp; Offices</div>
+                            <div class="contact-info-value">@Model.Company.Address</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Working Hours</div>
+                            <div class="contact-info-value">@Model.Company.WorkingHours</div>
+                        </div>
+                    </div>
+
+                    <!-- Confidentiality & NDA Guarantee -->
+                    <div class="mt-4 p-3 rounded-2 bg-black bg-opacity-25 border border-white border-opacity-10">
+                        <div class="small fw-bold text-brand-red mb-1 d-flex align-items-center gap-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>Confidentiality &amp; NDA Guarantee</span>
+                        </div>
+                        <p class="small text-light text-opacity-75 mb-0">
+                            All feedstock analyses, mass-balance models, and project site data shared with Elaion Engineering are protected under strict industrial non-disclosure agreements.
+                        </p>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.GoogleFormsDirectUrl))
+                    {
+                        <div class="mt-auto pt-4 border-top border-white border-opacity-10 text-light text-opacity-75 small">
+                            <a href="@Model.GoogleFormsDirectUrl" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-underline d-inline-flex align-items-center gap-1">
+                                <span>Open direct Google Form inquiry</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Right Column: Specialized Plant RFQ Proposal Form -->
+            <div class="col-lg-7 reveal-right">
+                <div class="contact-form-panel">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h3 class="h5 mb-0">Submit Project Requirements</h3>
+                        <span class="badge badge-brand-red">Technical RFQ</span>
+                    </div>
+                    <p class="text-muted small mb-4">
+                        Please indicate your plant technology, desired capacity, and project timeline. Our engineering team will review and reply with initial sizing considerations.
+                    </p>
+
+                    <!-- Feedback Alert Banner -->
+                    <div id="formFeedbackAlert" 
+                         class="feedback-alert @(string.IsNullOrEmpty(Model.SubmissionStatusMessage) ? "d-none" : (Model.IsSubmissionSuccessful ? "feedback-alert-success" : "feedback-alert-error")) mb-4" 
+                         role="alert">
+                        @if (!string.IsNullOrEmpty(Model.SubmissionStatusMessage))
+                        {
+                            <div class="feedback-icon me-2">
+                                @if (Model.IsSubmissionSuccessful)
+                                {
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                }
+                                else
+                                {
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                }
+                            </div>
+                            <div class="feedback-content">
+                                @Model.SubmissionStatusMessage
+                            </div>
+                        }
+                    </div>
+
+                    <form id="corporateContactForm" asp-controller="Contact" asp-action="Submit" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.Name" class="form-label small"></label>
+                                <input asp-for="ContactForm.Name" class="form-control" placeholder="Your full name" autocomplete="name" required />
+                                <span asp-validation-for="ContactForm.Name" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Company Name -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.CompanyName" class="form-label small"></label>
+                                <input asp-for="ContactForm.CompanyName" class="form-control" placeholder="Company or plant operator" autocomplete="organization" />
+                                <span asp-validation-for="ContactForm.CompanyName" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Corporate Email -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.Email" class="form-label small"></label>
+                                <input asp-for="ContactForm.Email" type="email" class="form-control" placeholder="name@company.com" autocomplete="email" required />
+                                <span asp-validation-for="ContactForm.Email" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.PhoneNumber" class="form-label small"></label>
+                                <input asp-for="ContactForm.PhoneNumber" type="tel" class="form-control" placeholder="+91 ... / +1 ..." autocomplete="tel" />
+                                <span asp-validation-for="ContactForm.PhoneNumber" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Technology / Service of Interest -->
+                            <div class="col-md-12">
+                                <label asp-for="ContactForm.IndustryOrService" class="form-label small"></label>
+                                <select asp-for="ContactForm.IndustryOrService" asp-items="ContactFormViewModel.GetIndustryOrServiceOptions()" class="form-select" id="selectIndustryOrService">
+                                </select>
+                                <span asp-validation-for="ContactForm.IndustryOrService" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Plant Capacity -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.PlantCapacity" class="form-label small"></label>
+                                <select asp-for="ContactForm.PlantCapacity" asp-items="ContactFormViewModel.GetPlantCapacityOptions()" class="form-select">
+                                </select>
+                                <span asp-validation-for="ContactForm.PlantCapacity" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Scope of Work -->
+                            <div class="col-md-6">
+                                <label asp-for="ContactForm.ScopeOfWork" class="form-label small"></label>
+                                <select asp-for="ContactForm.ScopeOfWork" asp-items="ContactFormViewModel.GetScopeOfWorkOptions()" class="form-select">
+                                </select>
+                                <span asp-validation-for="ContactForm.ScopeOfWork" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Project Location -->
+                            <div class="col-md-12">
+                                <label asp-for="ContactForm.ProjectLocation" class="form-label small"></label>
+                                <input asp-for="ContactForm.ProjectLocation" class="form-control" placeholder="City, State / Country or Site location" />
+                                <span asp-validation-for="ContactForm.ProjectLocation" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Scope & Requirements -->
+                            <div class="col-12">
+                                <label asp-for="ContactForm.Message" class="form-label small"></label>
+                                <textarea asp-for="ContactForm.Message" rows="4" class="form-control" placeholder="Please outline feedstock characteristics, plant output goals, site constraints, or requested project start date..." required></textarea>
+                                <span asp-validation-for="ContactForm.Message" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 mt-3">
+                                <button type="submit" id="btnSubmitContact" class="btn btn-brand-primary w-100 w-md-auto">
+                                    <span id="btnSubmitSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                    <span id="btnSubmitText">Submit Technical RFQ</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

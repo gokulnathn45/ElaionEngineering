@@ -1,0 +1,79 @@
+@{
+    var homeModel = Model as ElaionEngineering.Web.ViewModels.HomePageViewModel;
+    var phone = homeModel?.Company?.Phone ?? "+91 98765 43210";
+    var email = homeModel?.Company?.Email ?? "info@elaionengineering.com";
+    var hours = homeModel?.Company?.WorkingHours ?? "Mon - Fri: 8:30 AM - 5:30 PM";
+}
+
+<!-- Top Utility Strip (Petrofossil Referral - Clean Light Header) -->
+<div class="top-utility-strip d-none d-md-block">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between py-1 small">
+            <div class="d-flex align-items-center gap-4">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span class="fw-semibold text-dark">@phone</span>
+                </div>
+                <div class="d-inline-flex align-items-center gap-2">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span class="fw-semibold text-dark">@email</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="utility-hours">Hours: @hours</span>
+                <span class="utility-badge"><span class="badge-dot"></span> ASME &bull; API &bull; ISO Certified</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Sticky Navigation Bar (Light Theme with Dark Logo for Maximum Contrast) -->
+<nav class="navbar navbar-expand-lg sticky-top site-navbar" aria-label="Main navigation">
+    <div class="container">
+        <!-- Official Brand Logo (Dark Variant on Light Background for High Visibility) -->
+        <partial name="_Logo" model='"dark"' />
+
+        <!-- Mobile Toggler -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" 
+                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1 my-3 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#plants">Plant Solutions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#process">Process Flow</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#services">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#industries">Industries</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-brand-primary w-100 w-lg-auto" href="#contact">
+                        Request Proposal
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

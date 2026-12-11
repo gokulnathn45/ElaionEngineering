@@ -1,0 +1,28 @@
+@model ElaionEngineering.Web.ViewModels.HomePageViewModel
+
+<section id="approach" class="section-padding">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5 reveal-up">
+            <span class="section-tag">Methodology</span>
+            <h2 class="section-title">Our Project Approach</h2>
+            <p class="section-lead">
+                A structured 5-step roadmap designed to guide your project smoothly from requirements to completion.
+            </p>
+        </div>
+
+        <!-- 5-Step Process Stepper -->
+        <div class="approach-timeline">
+            @for (int i = 0; i < Model.Company.ApproachSteps.Count; i++)
+            {
+                var step = Model.Company.ApproachSteps[i];
+                var delayClass = $"reveal-delay-{(i % 5) + 1}";
+                <div class="approach-step-card reveal-up @delayClass">
+                    <div class="approach-step-number">@step.StepNumber</div>
+                    <h3 class="approach-step-title fs-6">@step.Title</h3>
+                    <p class="approach-step-desc small">@step.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
